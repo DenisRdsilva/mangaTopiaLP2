@@ -28,7 +28,7 @@ public class ProgressoLeituraRepository {
         return new ArrayList<>(progressos);
     }
 
-    public List<ProgressoLeitura> buscarPorUsuario(int idUsuario) {
+    public List<ProgressoLeitura> buscarPorUsuario(String idUsuario) {
 
         List<ProgressoLeitura> resultado = new ArrayList<>();
 
@@ -43,7 +43,7 @@ public class ProgressoLeituraRepository {
     }
 
     public ProgressoLeitura buscarPorUsuarioEManga(
-            int idUsuario, int idManga) {
+            String idUsuario, String idManga) {
 
         for (ProgressoLeitura progresso : progressos) {
 

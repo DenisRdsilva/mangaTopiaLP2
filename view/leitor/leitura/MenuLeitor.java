@@ -3,6 +3,7 @@ package view.leitor.leitura;
 import java.util.Scanner;
 
 import models.usuario.Usuario;
+import service.catalogo.CatalogoService;
 import service.leitura.LeituraService;
 
 public class MenuLeitor {
@@ -11,6 +12,7 @@ public class MenuLeitor {
             Scanner scanner,
             Usuario usuario,
             LeituraService leituraService,
+            CatalogoService catalogoService, 
             boolean assinaturaAtiva) {
 
         int opcao;
@@ -37,7 +39,7 @@ public class MenuLeitor {
 
                     case 2:
                         TelaExplorarCatalogo.executar(
-                                scanner, usuario, leituraService,
+                                scanner, usuario, catalogoService, leituraService,
                                 assinaturaAtiva);
                         break;
 

@@ -3,10 +3,11 @@ package view.leitor.leitura;
 import java.util.List;
 import java.util.Scanner;
 
-import models.usuario.Usuario;
-import models.catalogo.Manga;
 import models.catalogo.Capitulo;
 import models.catalogo.CapituloDigital;
+import models.catalogo.Manga;
+import models.leitura.ProgressoLeitura;
+import models.usuario.Usuario;
 import service.catalogo.CatalogoService;
 import service.leitura.LeituraService;
 
