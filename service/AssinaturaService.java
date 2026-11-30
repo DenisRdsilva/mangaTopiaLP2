@@ -33,8 +33,8 @@ public class AssinaturaService {
         for (Assinatura a : assinaturas.values()) {
             a.verificarExpiracao();
             if (a.getUsuarioID().equals(usuarioID)
-                    && (a.getEstado() == EstadoAssinatura.ATIVA || a.getEstado() == EstadoAssinatura.PENDENTE)) {
-                throw new IllegalArgumentException("O usuário já possui uma assinatura ativa ou pendente.");
+                    && (a.getEstado() == EstadoAssinatura.ATIVA || a.getEstado() == EstadoAssinatura.PENDENTE || a.getEstado() == EstadoAssinatura.SUSPENSA)) {
+                throw new IllegalArgumentException("O usuário já possui uma assinatura ativa, suspensa ou pendente.");
             }
         }
 

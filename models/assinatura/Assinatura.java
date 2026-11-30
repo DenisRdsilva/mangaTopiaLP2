@@ -78,24 +78,33 @@ public class Assinatura implements Serializable {
     }
 
     public void renovar() throws TransicaoEstadoInvalidaException {
-        if (this.estado != EstadoAssinatura.ATIVA && this.estado != EstadoAssinatura.EXPIRADA) {
+        if (this.estado != EstadoAssinatura.ATIVA && this.estado != EstadoAssinatura.SUSPENSA
+                && this.estado != EstadoAssinatura.EXPIRADA) {
             throw new TransicaoEstadoInvalidaException(
-                    "Só é possível renovar assinaturas que estejam ativas ou expiradas.");
+                    "Só é possível renovar assinaturas que estejam ativas, suspensas ou expiradas.");
         }
         if (this.estado == EstadoAssinatura.EXPIRADA) {
             this.dataInicio = LocalDate.now();
             this.dataFim = this.dataInicio.plusMonths(this.plano.getDuracaoMeses());
-        }
-        if (this.estado == EstadoAssinatura.ATIVA) {
+        } else {
             this.dataFim = this.dataFim.plusMonths(this.plano.getDuracaoMeses());
         }
         this.estado = EstadoAssinatura.ATIVA;
     }
 
     public void verificarExpiracao() {
-        if (this.estado == EstadoAssinatura.ATIVA && this.dataFim != null && LocalDate.now().isAfter(this.dataFim)) {
-            this.estado = EstadoAssinatura.EXPIRADA;
+        if (this.dataFim == null) {
+            return;
         }
+
+        LocalDate hoje = LocalDate.now();
+        LocalDate limiteCarencia = this.dataFim.plusDays(3);
+
+        if ((this.estado == EstadoAssinatura.ATIVA || this.estado == EstadoAssinatura.SUSPENSA)
+                && hoje.isAfter(limiteCarencia)) {
+            this.estado = EstadoAssinatura.EXPIRADA;
+        } else if (this.estado == EstadoAssinatura.ATIVA && hoje.isAfter(this.dataFim))
+            this.estado = EstadoAssinatura.SUSPENSA;
     }
 
     public String getId() {
