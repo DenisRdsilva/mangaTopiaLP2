@@ -1,6 +1,6 @@
-package mangaTopiaLP2.exception.pedido;
+package exception.pedido;
 
-import mangaTopiaLP2.exception.MangaTopiaException;
+import exception.MangaTopiaException;
 
 /**
  * Lançada quando o cupom é inválido: código vazio, inexistente,

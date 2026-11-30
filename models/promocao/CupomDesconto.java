@@ -1,9 +1,9 @@
-package mangaTopiaLP2.models.promocao;
+package models.promocao;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 
-import mangaTopiaLP2.exception.pedido.CupomInvalidoException;
+import exception.pedido.CupomInvalidoException;
 
 /**
  * Classe base (abstrata) dos cupons e ponto do Polimorfismo 2 (motor de descontos).

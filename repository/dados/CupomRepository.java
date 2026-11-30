@@ -1,12 +1,12 @@
-package mangaTopiaLP2.repository.Dados;
+package repository.dados;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import mangaTopiaLP2.exception.pedido.CupomInvalidoException;
-import mangaTopiaLP2.models.promocao.CupomDesconto;
-import mangaTopiaLP2.repository.BancoDadosMemoria;
+import exception.pedido.CupomInvalidoException;
+import models.promocao.CupomDesconto;
+import repository.BancoDadosMemoria;
 
 /** Guarda e busca os cupons na lista do BancoDadosMemoria. */
 public class CupomRepository {

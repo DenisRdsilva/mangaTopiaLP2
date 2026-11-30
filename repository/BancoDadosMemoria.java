@@ -1,15 +1,15 @@
-package mangaTopiaLP2.repository;
+package repository;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-import mangaTopiaLP2.models.assinatura.Assinatura;
-import mangaTopiaLP2.models.catalogo.ItemCatalogo;
-import mangaTopiaLP2.models.catalogo.Manga;
-import mangaTopiaLP2.models.pedido.Pedido;
-import mangaTopiaLP2.models.promocao.CupomDesconto;
-import mangaTopiaLP2.models.usuario.Usuario;
+import models.assinatura.Assinatura;
+import models.catalogo.ItemCatalogo;
+import models.catalogo.Manga;
+import models.pedido.Pedido;
+import models.promocao.CupomDesconto;
+import models.usuario.Usuario;
 
 /**
  * "Caixa" com todas as listas do sistema em memória.

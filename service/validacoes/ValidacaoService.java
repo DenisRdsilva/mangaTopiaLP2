@@ -1,9 +1,9 @@
-package mangaTopiaLP2.service.validacoes;
+package service.validacoes;
 
 import java.util.Collection;
 
-import mangaTopiaLP2.exception.pedido.CupomInvalidoException;
-import mangaTopiaLP2.exception.pedido.LimiteDescontoExcedidoException;
+import exception.pedido.CupomInvalidoException;
+import exception.pedido.LimiteDescontoExcedidoException;
 
 /** Validações transversais (usadas no checkout). */
 public class ValidacaoService {

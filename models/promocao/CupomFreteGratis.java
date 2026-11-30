@@ -1,8 +1,8 @@
-package mangaTopiaLP2.models.promocao;
+package models.promocao;
 
 import java.time.LocalDate;
 
-import mangaTopiaLP2.exception.pedido.CupomInvalidoException;
+import exception.pedido.CupomInvalidoException;
 
 /** O desconto é o próprio valor do frete, se a compra atingir o valor mínimo. */
 public class CupomFreteGratis extends CupomDesconto {

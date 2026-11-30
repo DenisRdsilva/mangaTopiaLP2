@@ -1,8 +1,8 @@
-package mangaTopiaLP2.models.promocao;
+package models.promocao;
 
 import java.time.LocalDate;
 
-import mangaTopiaLP2.exception.pedido.CupomInvalidoException;
+import exception.pedido.CupomInvalidoException;
 
 /** Desconto progressivo: quanto mais meses de assinatura, maior o desconto. */
 public class CupomAssinante extends CupomDesconto {

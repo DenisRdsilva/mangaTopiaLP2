@@ -1,4 +1,4 @@
-package mangaTopiaLP2.repository;
+package repository;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -7,7 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
-import mangaTopiaLP2.exception.FalhaPersistenciaException;
+import exception.FalhaPersistenciaException;
 
 /**
  * Lê e grava o BancoDadosMemoria em arquivo (Requisito h).

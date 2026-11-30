@@ -1,4 +1,4 @@
-package mangaTopiaLP2.service;
+package service;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -12,12 +12,12 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.ToDoubleFunction;
 
-import mangaTopiaLP2.exception.pedido.CupomInvalidoException;
-import mangaTopiaLP2.models.promocao.CupomAssinante;
-import mangaTopiaLP2.models.promocao.CupomDesconto;
-import mangaTopiaLP2.models.promocao.CupomFreteGratis;
-import mangaTopiaLP2.repository.Dados.CupomRepository;
-import mangaTopiaLP2.service.validacoes.ValidacaoService;
+import exception.pedido.CupomInvalidoException;
+import models.promocao.CupomAssinante;
+import models.promocao.CupomDesconto;
+import models.promocao.CupomFreteGratis;
+import repository.dados.CupomRepository;
+import service.validacoes.ValidacaoService;
 
 /**
  * Cupons e relatórios:
