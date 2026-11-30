@@ -1,6 +1,6 @@
-package mangaTopiaLP2.exception.usuario;
+package exception.usuario;
 
-import mangaTopiaLP2.exception.MangaTopiaException;
+import exception.MangaTopiaException;
 
 public class FaixaEtariaIncompativelException extends MangaTopiaException {
     public FaixaEtariaIncompativelException(int idade, int classificacao) {

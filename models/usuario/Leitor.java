@@ -1,7 +1,7 @@
-package mangaTopiaLP2.models.usuario;
+package models.usuario;
 
-import mangaTopiaLP2.exception.usuario.FaixaEtariaIncompativelException;
-import mangaTopiaLP2.models.enums.PerfilUsuario;
+import exception.usuario.FaixaEtariaIncompativelException;
+import models.enums.PerfilUsuario;
 
 import java.time.LocalDate;
 import java.time.Period;

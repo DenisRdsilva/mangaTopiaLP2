@@ -1,3 +1,3 @@
-package mangaTopiaLP2.models.enums;
+package models.enums;
 
 public enum PerfilUsuario { LEITOR, ADMINISTRADOR }

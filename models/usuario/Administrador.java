@@ -1,6 +1,6 @@
-package mangaTopiaLP2.models.usuario;
+package models.usuario;
 
-import mangaTopiaLP2.models.enums.PerfilUsuario;
+import models.enums.PerfilUsuario;
 
 public class Administrador extends Usuario {
     private static final long serialVersionUID = 1L;

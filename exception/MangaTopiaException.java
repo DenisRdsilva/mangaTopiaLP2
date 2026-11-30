@@ -1,4 +1,4 @@
-package mangaTopiaLP2.exception;
+package exception;
 
 public class MangaTopiaException extends RuntimeException {
     public MangaTopiaException(String message) {

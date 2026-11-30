@@ -1,6 +1,6 @@
-package mangaTopiaLP2.models.usuario;
+package models.usuario;
 
-import mangaTopiaLP2.models.enums.PerfilUsuario;
+import models.enums.PerfilUsuario;
 
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
