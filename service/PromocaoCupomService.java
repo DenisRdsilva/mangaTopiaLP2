@@ -13,6 +13,7 @@ import java.util.function.Predicate;
 import java.util.function.ToDoubleFunction;
 
 import exception.pedido.CupomInvalidoException;
+import exception.pedido.LimiteDescontoExcedidoException;
 import models.promocao.CupomAssinante;
 import models.promocao.CupomDesconto;
 import models.promocao.CupomFreteGratis;
@@ -116,7 +117,7 @@ public class PromocaoCupomService {
             ValidacaoService.validarCupomNaoRepetido(aplicados, codigo);
 
             CupomDesconto cupom = cupomRepo.obterPorCodigo(codigo);
-            cupom.validarUso(); // vencido?
+            // cupom.validarUso(); // vencido?
 
             if (cupom instanceof CupomAssinante) {
                 if (!assinaturaAtiva) {

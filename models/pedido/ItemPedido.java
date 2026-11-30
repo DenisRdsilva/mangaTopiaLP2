@@ -1,6 +1,7 @@
 package models.pedido;
 
 import java.io.Serializable;
+
 import models.catalogo.ItemCatalogo;
 
 public class ItemPedido implements Serializable {
