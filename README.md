@@ -37,7 +37,7 @@ Comando de compilação:
 javac -encoding UTF-8 -d bin (Get-ChildItem -Recurse -Filter *.java).FullName
 
 Comando de execução:
-java -cp out Main
+java -cp bin Main
 
 Credenciais Padrão (Primeiro Acesso)
 

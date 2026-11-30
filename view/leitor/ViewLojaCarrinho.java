@@ -7,7 +7,6 @@ import exception.MangaTopiaException;
 import models.catalogo.ItemCatalogo;
 import models.catalogo.VolumeFisico;
 import models.pedido.Pedido;
-import models.usuario.Leitor;
 import service.LojaVirtualService;
 
 public class ViewLojaCarrinho {
@@ -19,8 +18,8 @@ public class ViewLojaCarrinho {
         this.lojaService = lojaService;
     }
 
-    public void exibirMenuLoja(Leitor leitorLogado) {
-        Pedido carrinhoAtual = lojaService.criarNovoPedido(leitorLogado);
+    public void exibirMenuLoja(String leitorId) {
+        Pedido carrinhoAtual = lojaService.criarNovoPedido(leitorId);
         int opcao = -1;
 
         while (opcao != 0) {
@@ -33,12 +32,12 @@ public class ViewLojaCarrinho {
             System.out.println("2. Adicionar Produto ao Carrinho");
             System.out.println("3. Ver Resumo do Carrinho");
             System.out.println("4. Finalizar e Pagar Pedido");
-            System.out.println("5. Meus Pedidos Realizados / Cancelar Pedido");
-            System.out.println("0. Voltar ao Menu Principal");
+            System.out.println("5. Meus Pedidos / Rastrear / Cancelar Pedido");
+            System.out.println("0. Encerrar");
             System.out.print("Escolha uma opção: ");
 
             try {
-                opcao = Integer.parseInt(scanner.nextLine());
+                opcao = Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
                 System.out.println("[Erro] Digite apenas números válidos.");
                 continue;
@@ -50,12 +49,11 @@ public class ViewLojaCarrinho {
                 case 3 -> System.out.println("\n" + carrinhoAtual.toString());
                 case 4 -> {
                     if (finalizarCompra(carrinhoAtual)) {
-                        // Cria um novo carrinho limpo após finalizar o anterior
-                        carrinhoAtual = lojaService.criarNovoPedido(leitorLogado);
+                        carrinhoAtual = lojaService.criarNovoPedido(leitorId);
                     }
                 }
-                case 5 -> gerenciarMeusPedidos(leitorLogado);
-                case 0 -> System.out.println("Voltando...");
+                case 5 -> gerenciarMeusPedidos(leitorId);
+                case 0 -> System.out.println("Finalizando...");
                 default -> System.out.println("Opção inválida!");
             }
         }
@@ -124,28 +122,28 @@ public class ViewLojaCarrinho {
         }
     }
 
-    private void gerenciarMeusPedidos(Leitor leitor) {
-        List<Pedido> meusPedidos = lojaService.listarPedidosDoLeitor(leitor.getId());
+    private void gerenciarMeusPedidos(String leitorId) {
+        List<Pedido> meusPedidos = lojaService.listarPedidosDoLeitor(leitorId);
         if (meusPedidos.isEmpty()) {
             System.out.println("\nVocê ainda não possui pedidos realizados.");
             return;
         }
 
-        System.out.println("\n--- MEUS PEDIDOS ---");
+        System.out.println("\n--- MEUS PEDIDOS E RASTREAMENTO ---");
         for (Pedido p : meusPedidos) {
             System.out.println(p.toString());
             System.out.println("----------------------------------------------");
         }
 
         System.out.print("Deseja cancelar algum pedido? Digite o ID (ou ENTER para sair): ");
-        // String idCancelar = scanner.nextLine().trim();
-        // if (!idCancelar.isEmpty()) {
-        //     try {
-        //         lojaService.cancelarPedido(idCancelar, leitor);
-        //         System.out.println("[SUCESSO] Pedido cancelado e estoque estornado!");
-        //     } catch (MangaTopiaException e) {
-        //         System.out.println("\n[ERRO AO CANCELAR]: " + e.getMessage());
-        //     }
-        // }
+        String idCancelar = scanner.nextLine().trim();
+        if (!idCancelar.isEmpty()) {
+            try {
+                lojaService.cancelarPedido(idCancelar, leitorId);
+                System.out.println("[SUCESSO] Pedido cancelado e estoque estornado!");
+            } catch (MangaTopiaException e) {
+                System.out.println("\n[ERRO AO CANCELAR]: " + e.getMessage());
+            }
+        }
     }
 }

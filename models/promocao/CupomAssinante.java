@@ -13,17 +13,17 @@ public class CupomAssinante extends CupomDesconto {
 
     private int mesesAssinatura;
 
-    // public CupomAssinante(String codigo, String descricao, LocalDate validade) {
-    //     super(codigo, descricao, validade);
-    // }
+    public CupomAssinante(String codigo, String descricao, LocalDate validade) {
+        super(codigo, descricao, validade);
+    }
 
     /** O service informa há quantos meses a assinatura do leitor está ativa. */
-    // public void setMesesAssinatura(int mesesAssinatura) {
-    //     if (mesesAssinatura < 0) {
-    //         throw new CupomInvalidoException("Meses de assinatura não pode ser negativo.");
-    //     }
-    //     this.mesesAssinatura = mesesAssinatura;
-    // }
+    public void setMesesAssinatura(int mesesAssinatura) {
+        // if (mesesAssinatura < 0) {
+        //     throw new CupomInvalidoException("Meses de assinatura não pode ser negativo.");
+        // }
+        this.mesesAssinatura = mesesAssinatura;
+    }
 
     public int getMesesAssinatura() { return mesesAssinatura; }
 
@@ -32,8 +32,8 @@ public class CupomAssinante extends CupomDesconto {
     }
 
     // @Override
-    // public double aplicarDesconto(double valor) {
-    //     if (valor <= 0) return 0.0;
-    //     return valor * getPercentual();
-    // }
+    public double aplicarDesconto(double valor) {
+        if (valor <= 0) return 0.0;
+        return valor * getPercentual();
+    }
 }

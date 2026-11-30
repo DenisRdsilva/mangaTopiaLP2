@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 
 import models.catalogo.ItemCatalogo;
 import models.catalogo.Manga;
-// import models.catalogo.VolumeFisico;
+import models.catalogo.VolumeFisico;
 // import models.enums.GeneroManga;
 // import models.enums.TipoCapa;
 
@@ -78,10 +78,10 @@ public class CatalogoRepository {
                 int estoque = (int) extrairNumero(bloco, "quantidadeEstoque");
 
                 Manga manga = new Manga(idManga, titulo, autor, faixaEtaria);
-                // VolumeFisico volume = new VolumeFisico(
-                //         idItem, manga, precoBase, numeroVolume, pesoGramas, dimensoes, tipoCapa, estoque
-                // );
-                // this.itens.add(volume);
+                VolumeFisico volume = new VolumeFisico(
+                        idItem, manga, precoBase, numeroVolume, pesoGramas, dimensoes, estoque
+                );
+                this.itens.add(volume);
             }
         } catch (Exception e) {
             System.err.println("[Erro ao ler catalogo.json]: " + e.getMessage());
@@ -91,25 +91,24 @@ public class CatalogoRepository {
     public void salvarNoJson() {
         StringBuilder json = new StringBuilder("[\n");
         for (int i = 0; i < itens.size(); i++) {
-        //     if (itens.get(i) instanceof VolumeFisico vf) {
-        //         Manga m = vf.getManga();
-        //         json.append("  {\n");
-        //         json.append(String.format("    \"idItem\": \"%s\",\n", vf.getId()));
-        //         json.append("    \"manga\": {\n");
-        //         json.append(String.format("      \"id\": \"%s\",\n", m.getId()));
-        //         json.append(String.format("      \"titulo\": \"%s\",\n", m.getTitulo()));
-        //         json.append(String.format("      \"autor\": \"%s\",\n", m.getAutor()));
-        //         json.append(String.format("      \"genero\": \"%s\",\n", m.getGenero().name()));
-        //         json.append(String.format("      \"faixaEtaria\": %d\n", m.getFaixaEtaria()));
-        //         json.append("    },\n");
-        //         json.append(String.format("    \"numeroVolume\": %d,\n", vf.getNumeroVolume()));
-        //         json.append(String.format(java.util.Locale.US, "    \"precoBase\": %.2f,\n", vf.getPrecoBase()));
-        //         json.append(String.format(java.util.Locale.US, "    \"pesoGramas\": %.1f,\n", vf.getPesoGramas()));
-        //         json.append(String.format("    \"dimensoes\": \"%s\",\n", vf.getDimensoes()));
-        //         json.append(String.format("    \"tipoCapa\": \"%s\",\n", vf.getTipoCapa().name()));
-        //         json.append(String.format("    \"quantidadeEstoque\": %d\n", vf.getQuantidadeEstoque()));
-        //         json.append("  }").append(i < itens.size() - 1 ? ",\n" : "\n");
-        //     }
+            if (itens.get(i) instanceof VolumeFisico vf) {
+                Manga m = vf.getManga();
+                json.append("  {\n");
+                json.append(String.format("    \"idItem\": \"%s\",\n", vf.getId()));
+                json.append("    \"manga\": {\n");
+                json.append(String.format("      \"id\": \"%s\",\n", m.getId()));
+                json.append(String.format("      \"titulo\": \"%s\",\n", m.getTitulo()));
+                json.append(String.format("      \"autor\": \"%s\",\n", m.getAutor()));
+                // json.append(String.format("      \"genero\": \"%s\",\n", m.getGenero().name()));
+                json.append(String.format("      \"faixaEtaria\": %d\n", m.getFaixaEtaria()));
+                json.append("    },\n");
+                json.append(String.format("    \"numeroVolume\": %d,\n", vf.getNumeroVolume()));
+                json.append(String.format(java.util.Locale.US, "    \"precoBase\": %.2f,\n", vf.getPrecoBase()));
+                json.append(String.format(java.util.Locale.US, "    \"pesoGramas\": %.1f,\n", vf.getPesoGramas()));
+                json.append(String.format("    \"dimensoes\": \"%s\",\n", vf.getDimensoes()));
+                json.append(String.format("    \"quantidadeEstoque\": %d\n", vf.getQuantidadeEstoque()));
+                json.append("  }").append(i < itens.size() - 1 ? ",\n" : "\n");
+            }
         }
         json.append("]");
 
@@ -131,4 +130,30 @@ public class CatalogoRepository {
         Matcher m = Pattern.compile("\"" + chave + "\"\\s*:\\s*([0-9]+(?:\\.[0-9]+)?)").matcher(texto);
         return m.find() ? Double.parseDouble(m.group(1)) : 0.0;
     }
+
+    public void adicionar(ItemCatalogo item) {
+        if (item == null) {
+            throw new IllegalArgumentException("O item do catálogo não pode ser nulo.");
+        }
+        itens.add(item);
+        salvarNoJson();
+    }
+
+    public boolean remover(String id) {
+        boolean removido = itens.removeIf(i -> i.getId().equalsIgnoreCase(id));
+        if (removido) {
+            salvarNoJson();
+        }
+        return removido;
+    }
+
+    public Manga buscarMangaPorId(String idManga) {
+        for (ItemCatalogo item : itens) {
+            if (item.getManga() != null && item.getManga().getId().equalsIgnoreCase(idManga)) {
+                return item.getManga();
+            }
+        }
+        return null;
+    }
 }
+

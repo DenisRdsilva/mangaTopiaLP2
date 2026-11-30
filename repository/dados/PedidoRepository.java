@@ -2,6 +2,7 @@ package repository.dados;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import models.pedido.Pedido;
 
 public class PedidoRepository {
@@ -23,7 +24,7 @@ public class PedidoRepository {
     public List<Pedido> listarPorLeitor(String leitorId) {
         List<Pedido> resultado = new ArrayList<>();
         for (Pedido p : pedidos) {
-            if (p.getLeitor().getId().equals(leitorId)) {
+            if (p.getLeitorId().equalsIgnoreCase(leitorId)) {
                 resultado.add(p);
             }
         }
