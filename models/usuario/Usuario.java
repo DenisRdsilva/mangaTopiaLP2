@@ -3,41 +3,44 @@ package mangaTopiaLP2.models.usuario;
 import mangaTopiaLP2.models.enums.PerfilUsuario;
 
 import java.io.Serializable;
-import java.time.LocalDate;
-import java.time.Period;
-import java.util.UUID;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
 
 public abstract class Usuario implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    private final String id = UUID.randomUUID().toString();
+    private final String id;
     private String nome;
     private String email;
     private String senhaHash;
-    private LocalDate dataNascimento;
 
-    protected Usuario(String nome, String email, String senhaHash, LocalDate dataNascimento) {
+    protected Usuario(String id, String nome, String email, String senha) {
+        if (id == null || id.isBlank())
+            throw new IllegalArgumentException("Id não pode ser vazio.");
+        this.id = id;
         setNome(nome);
         setEmail(email);
-        this.senhaHash = senhaHash;
-        this.dataNascimento = dataNascimento;
+        alterarSenha(senha);
     }
 
-    
+    // Cada filha (Leitor, Administrador) define o seu
     public abstract PerfilUsuario getPerfil();
 
-    public boolean senhaConfere(String hashInformado) {
-        return senhaHash.equals(hashInformado);
+    public boolean senhaConfere(String senha) {
+        return senha != null && senhaHash.equals(gerarHash(senha));
     }
 
-    public int getIdade() {
-        return Period.between(dataNascimento, LocalDate.now()).getYears();
+    public void alterarSenha(String novaSenha) {
+        if (novaSenha == null || novaSenha.length() < 6)
+            throw new IllegalArgumentException("Senha deve ter ao menos 6 caracteres.");
+        this.senhaHash = gerarHash(novaSenha);
     }
 
     public String getId() { return id; }
     public String getNome() { return nome; }
     public String getEmail() { return email; }
-    public LocalDate getDataNascimento() { return dataNascimento; }
 
     public void setNome(String nome) {
         if (nome == null || nome.isBlank())
@@ -51,7 +54,13 @@ public abstract class Usuario implements Serializable {
         this.email = email.trim().toLowerCase();
     }
 
-    public void alterarSenha(String novoHash) {
-        this.senhaHash = novoHash;
+    private static String gerarHash(String senha) {
+        try {
+            byte[] bytes = MessageDigest.getInstance("SHA-256")
+                    .digest(senha.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(bytes);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 }
