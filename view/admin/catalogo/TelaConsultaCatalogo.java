@@ -9,14 +9,20 @@ import service.catalogo.CatalogoService;
 
 public class TelaConsultaCatalogo {
 
-    // Menu de consulta
+    // Sobrecarga para manter compatibilidade com chamadas antigas (assume Admin)
+    public static void executar(Scanner scanner, CatalogoService catalogoService) {
+        executar(scanner, catalogoService, true);
+    }
+
+    // Menu de consulta (isAdmin = true libera edição/remoção; false libera leitura)
     public static void executar(Scanner scanner,
-                               CatalogoService catalogoService) {
+                               CatalogoService catalogoService,
+                               boolean isAdmin) {
 
         int opcao;
 
         do {
-            System.out.println("\n===== CONSULTAR CATALOGO =====");
+            System.out.println("\n===== CONSULTAR CATALOGO DIGITAL =====");
             System.out.println("1. Listar todos os mangas");
             System.out.println("2. Buscar por titulo");
             System.out.println("3. Buscar por genero");
@@ -27,40 +33,17 @@ public class TelaConsultaCatalogo {
             System.out.print("Escolha: ");
 
             try {
-                opcao = Integer.parseInt(scanner.nextLine());
+                opcao = Integer.parseInt(scanner.nextLine().trim());
 
                 switch (opcao) {
-
-                    case 1:
-                        listarMangas(scanner, catalogoService);
-                        break;
-
-                    case 2:
-                        buscarPorTitulo(scanner, catalogoService);
-                        break;
-
-                    case 3:
-                        buscarPorGenero(scanner, catalogoService);
-                        break;
-
-                    case 4:
-                        buscarPorSinopse(scanner, catalogoService);
-                        break;
-
-                    case 5:
-                        buscarPorAno(scanner, catalogoService);
-                        break;
-
-                    case 6:
-                        consultarPorID(scanner, catalogoService);
-                        break;
-
-                    case 0:
-                        System.out.println("Voltando...");
-                        break;
-
-                    default:
-                        System.out.println("Opcao invalida!");
+                    case 1 -> listarMangas(scanner, catalogoService, isAdmin);
+                    case 2 -> buscarPorTitulo(scanner, catalogoService, isAdmin);
+                    case 3 -> buscarPorGenero(scanner, catalogoService, isAdmin);
+                    case 4 -> buscarPorSinopse(scanner, catalogoService, isAdmin);
+                    case 5 -> buscarPorAno(scanner, catalogoService, isAdmin);
+                    case 6 -> consultarPorID(scanner, catalogoService, isAdmin);
+                    case 0 -> System.out.println("Voltando...");
+                    default -> System.out.println("Opcao invalida!");
                 }
 
             } catch (NumberFormatException e) {
@@ -71,90 +54,45 @@ public class TelaConsultaCatalogo {
         } while (opcao != 0);
     }
 
-
-    // Listar todos os mangas
-    private static void listarMangas(Scanner scanner,
-                                    CatalogoService catalogoService) {
-
-        List<Manga> mangas = catalogoService.listarMangas();
-
-        exibirResultados(scanner, catalogoService, mangas);
+    private static void listarMangas(Scanner scanner, CatalogoService catalogoService, boolean isAdmin) {
+        exibirResultados(scanner, catalogoService, catalogoService.listarMangas(), isAdmin);
     }
 
-
-    // Buscar por titulo
-    private static void buscarPorTitulo(Scanner scanner,
-                                      CatalogoService catalogoService) {
-
+    private static void buscarPorTitulo(Scanner scanner, CatalogoService catalogoService, boolean isAdmin) {
         System.out.print("Digite o titulo: ");
         String titulo = scanner.nextLine();
-
-        List<Manga> mangas =
-                catalogoService.consultarPorTitulo(titulo);
-
-        exibirResultados(scanner, catalogoService, mangas);
+        exibirResultados(scanner, catalogoService, catalogoService.consultarPorTitulo(titulo), isAdmin);
     }
 
-
-    // Buscar por genero
-    private static void buscarPorGenero(Scanner scanner,
-                                       CatalogoService catalogoService) {
-
+    private static void buscarPorGenero(Scanner scanner, CatalogoService catalogoService, boolean isAdmin) {
         System.out.print("Digite o genero: ");
         String genero = scanner.nextLine();
-
-        List<Manga> mangas =
-                catalogoService.consultarPorGenero(genero);
-
-        exibirResultados(scanner, catalogoService, mangas);
+        exibirResultados(scanner, catalogoService, catalogoService.consultarPorGenero(genero), isAdmin);
     }
 
-
-    // Buscar por sinopse
-    private static void buscarPorSinopse(Scanner scanner,
-                                        CatalogoService catalogoService) {
-
+    private static void buscarPorSinopse(Scanner scanner, CatalogoService catalogoService, boolean isAdmin) {
         System.out.print("Digite uma palavra da sinopse: ");
         String sinopse = scanner.nextLine();
-
-        List<Manga> mangas =
-                catalogoService.consultarPorSinopse(sinopse);
-
-        exibirResultados(scanner, catalogoService, mangas);
+        exibirResultados(scanner, catalogoService, catalogoService.consultarPorSinopse(sinopse), isAdmin);
     }
 
-
-    // Buscar por ano
-    private static void buscarPorAno(Scanner scanner,
-                                    CatalogoService catalogoService) {
-
+    private static void buscarPorAno(Scanner scanner, CatalogoService catalogoService, boolean isAdmin) {
         System.out.print("Digite o ano de lancamento: ");
-        int ano = Integer.parseInt(scanner.nextLine());
-
-        List<Manga> mangas =
-                catalogoService.consultarPorAno(ano);
-
-        exibirResultados(scanner, catalogoService, mangas);
+        int ano = Integer.parseInt(scanner.nextLine().trim());
+        exibirResultados(scanner, catalogoService, catalogoService.consultarPorAno(ano), isAdmin);
     }
 
-
-    // Consultar por ID
-    private static void consultarPorID(Scanner scanner,
-                                      CatalogoService catalogoService) {
-
+    private static void consultarPorID(Scanner scanner, CatalogoService catalogoService, boolean isAdmin) {
         System.out.print("Digite o ID do manga: ");
-        String id = scanner.nextLine();
-
+        String id = scanner.nextLine().trim();
         Manga manga = catalogoService.consultarManga(id);
-
-        exibirDetalhes(scanner, catalogoService, manga);
+        exibirDetalhes(scanner, catalogoService, manga, isAdmin);
     }
 
-
-    // Exibir resultados de uma pesquisa
     private static void exibirResultados(Scanner scanner,
-                                        CatalogoService catalogoService,
-                                        List<Manga> mangas) {
+                                         CatalogoService catalogoService,
+                                         List<Manga> mangas,
+                                         boolean isAdmin) {
 
         if (mangas == null || mangas.isEmpty()) {
             System.out.println("\nNenhum manga encontrado.");
@@ -162,7 +100,6 @@ public class TelaConsultaCatalogo {
         }
 
         System.out.println("\n===== RESULTADOS =====");
-
         for (Manga manga : mangas) {
             System.out.println("-------------------------");
             System.out.println("ID: " + manga.getId());
@@ -171,34 +108,26 @@ public class TelaConsultaCatalogo {
             System.out.println("Genero: " + manga.getGenero());
             System.out.println("Ano: " + manga.getAnoLancamento());
         }
-
         System.out.println("-------------------------");
 
-        System.out.print("Digite o ID do manga para ver detalhes "
-                + "ou 0 para voltar: ");
+        System.out.print("Digite o ID do manga para ver detalhes ou 0 para voltar: ");
 
         try {
-            String id = scanner.nextLine();
+            String id = scanner.nextLine().trim();
 
-            if (id.length() > 0) {
+            if (!id.isEmpty() && !id.equals("0")) {
                 Manga manga = catalogoService.consultarManga(id);
-
-                exibirDetalhes(scanner, catalogoService, manga);
+                exibirDetalhes(scanner, catalogoService, manga, isAdmin);
             }
-
-        } catch (NumberFormatException e) {
-            System.out.println("ID invalido.");
-
         } catch (Exception e) {
             System.out.println("Erro: " + e.getMessage());
         }
     }
 
-
-    // Exibir detalhes de um manga
     private static void exibirDetalhes(Scanner scanner,
-                                      CatalogoService catalogoService,
-                                      Manga manga) {
+                                       CatalogoService catalogoService,
+                                       Manga manga,
+                                       boolean isAdmin) {
 
         int opcao;
 
@@ -210,45 +139,34 @@ public class TelaConsultaCatalogo {
             System.out.println("Genero: " + manga.getGenero());
             System.out.println("Ano: " + manga.getAnoLancamento());
             System.out.println("Sinopse: " + manga.getSinopse());
-            System.out.println("Quantidade de capitulos: "
-                    + manga.getCapitulos().size());
+            System.out.println("Quantidade de capitulos: " + manga.getCapitulos().size());
 
             System.out.println("\n1. Listar capitulos");
-            System.out.println("2. Editar manga");
-            System.out.println("3. Remover manga");
+            if (isAdmin) {
+                System.out.println("2. Editar manga");
+                System.out.println("3. Remover manga");
+            }
             System.out.println("0. Voltar");
             System.out.print("Escolha: ");
 
             try {
-                opcao = Integer.parseInt(scanner.nextLine());
+                opcao = Integer.parseInt(scanner.nextLine().trim());
 
-                switch (opcao) {
-
-                    case 1:
-                        listarCapitulos(scanner, catalogoService, manga);
-                        break;
-
-                    case 2:
-                        editarManga(scanner, catalogoService, manga);
-                        manga = catalogoService.consultarManga(manga.getId());
-                        break;
-
-                    case 3:
-                        removerManga(scanner, catalogoService, manga);
-                        opcao = 0;
-                        break;
-
-                    case 0:
-                        break;
-
-                    default:
-                        System.out.println("Opcao invalida!");
+                if (opcao == 1) {
+                    listarCapitulos(scanner, catalogoService, manga, isAdmin);
+                } else if (isAdmin && opcao == 2) {
+                    editarManga(scanner, catalogoService, manga);
+                    manga = catalogoService.consultarManga(manga.getId());
+                } else if (isAdmin && opcao == 3) {
+                    removerManga(scanner, catalogoService, manga);
+                    opcao = 0;
+                } else if (opcao != 0) {
+                    System.out.println("Opcao invalida!");
                 }
 
             } catch (NumberFormatException e) {
                 System.out.println("Digite uma opcao numerica.");
                 opcao = -1;
-
             } catch (Exception e) {
                 System.out.println("Erro: " + e.getMessage());
                 opcao = -1;
@@ -257,14 +175,12 @@ public class TelaConsultaCatalogo {
         } while (opcao != 0);
     }
 
-
-    // Listar capitulos de um manga
     private static void listarCapitulos(Scanner scanner,
-                                       CatalogoService catalogoService,
-                                       Manga manga) {
+                                        CatalogoService catalogoService,
+                                        Manga manga,
+                                        boolean isAdmin) {
 
-        List<Capitulo> capitulos =
-                catalogoService.listarCapitulos(manga.getId());
+        List<Capitulo> capitulos = catalogoService.listarCapitulos(manga.getId());
 
         if (capitulos == null || capitulos.isEmpty()) {
             System.out.println("\nEsse manga ainda nao possui capitulos.");
@@ -272,47 +188,34 @@ public class TelaConsultaCatalogo {
         }
 
         System.out.println("\n===== CAPITULOS =====");
-
         for (Capitulo capitulo : capitulos) {
             System.out.println("-------------------------");
             System.out.println("ID: " + capitulo.getId());
             System.out.println("Numero: " + capitulo.getNumero());
             System.out.println("Titulo: " + capitulo.getTitulo());
         }
-
         System.out.println("-------------------------");
 
-        System.out.print("Digite o ID do capitulo para ver detalhes "
-                + "ou 0 para voltar: ");
+        System.out.print("Digite o ID do capitulo para "
+                + (isAdmin ? "gerenciar" : "ler") + " ou 0 para voltar: ");
 
         try {
-            String idCapitulo = scanner.nextLine();
+            String idCapitulo = scanner.nextLine().trim();
 
-            if (idCapitulo.length() > 0) {
-
-                Capitulo capitulo = catalogoService.consultarCapitulo(
-                        manga.getId(), idCapitulo
-                );
-
-                exibirDetalhesCapitulo(
-                        scanner, catalogoService, manga, capitulo
-                );
+            if (!idCapitulo.isEmpty() && !idCapitulo.equals("0")) {
+                Capitulo capitulo = catalogoService.consultarCapitulo(manga.getId(), idCapitulo);
+                exibirDetalhesCapitulo(scanner, catalogoService, manga, capitulo, isAdmin);
             }
-
-        } catch (NumberFormatException e) {
-            System.out.println("ID invalido.");
-
         } catch (Exception e) {
             System.out.println("Erro: " + e.getMessage());
         }
     }
 
-
-    // Exibir detalhes do capitulo
     private static void exibirDetalhesCapitulo(Scanner scanner,
-                                              CatalogoService catalogoService,
-                                              Manga manga,
-                                              Capitulo capitulo) {
+                                               CatalogoService catalogoService,
+                                               Manga manga,
+                                               Capitulo capitulo,
+                                               boolean isAdmin) {
 
         System.out.println("\n===== DETALHES DO CAPITULO =====");
         System.out.println("ID: " + capitulo.getId());
@@ -320,176 +223,98 @@ public class TelaConsultaCatalogo {
         System.out.println("Titulo: " + capitulo.getTitulo());
         System.out.println("Descricao: " + capitulo.getDescricao());
 
+        if (!isAdmin) {
+            System.out.println("\n[STREAMING] Exibindo paginas do capitulo #" + capitulo.getNumero() + "...");
+            System.out.println("Pressione Enter para voltar.");
+            scanner.nextLine();
+            return;
+        }
+
         System.out.println("\n1. Editar capitulo");
         System.out.println("2. Remover capitulo");
         System.out.println("0. Voltar");
         System.out.print("Escolha: ");
 
         try {
-            int opcao = Integer.parseInt(scanner.nextLine());
+            int opcao = Integer.parseInt(scanner.nextLine().trim());
 
             switch (opcao) {
-
-                case 1:
-                    editarCapitulo(scanner, catalogoService, manga, capitulo);
-                    break;
-
-                case 2:
-                    removerCapitulo(scanner, catalogoService, manga, capitulo);
-                    break;
-
-                case 0:
-                    break;
-
-                default:
-                    System.out.println("Opcao invalida!");
+                case 1 -> editarCapitulo(scanner, catalogoService, manga, capitulo);
+                case 2 -> removerCapitulo(scanner, catalogoService, manga, capitulo);
+                case 0 -> {}
+                default -> System.out.println("Opcao invalida!");
             }
-
         } catch (NumberFormatException e) {
             System.out.println("Digite uma opcao numerica.");
-
         } catch (Exception e) {
             System.out.println("Erro: " + e.getMessage());
         }
     }
 
-
-    // Editar manga
-    private static void editarManga(Scanner scanner,
-                                   CatalogoService catalogoService,
-                                   Manga manga) {
-
+    // --- Métodos administrativos (editarManga, removerManga, editarCapitulo, removerCapitulo) mantidos idênticos ---
+    private static void editarManga(Scanner scanner, CatalogoService catalogoService, Manga manga) {
         System.out.println("\n===== EDITAR MANGA =====");
         System.out.println("Pressione Enter para manter o dado atual.");
 
         System.out.print("Titulo [" + manga.getTitulo() + "]: ");
         String titulo = scanner.nextLine();
-
-        if (titulo.isBlank()) {
-            titulo = manga.getTitulo();
-        }
+        if (titulo.isBlank()) titulo = manga.getTitulo();
 
         System.out.print("Autor [" + manga.getAutor() + "]: ");
         String autor = scanner.nextLine();
-
-        if (autor.isBlank()) {
-            autor = manga.getAutor();
-        }
+        if (autor.isBlank()) autor = manga.getAutor();
 
         System.out.print("Genero [" + manga.getGenero() + "]: ");
         String genero = scanner.nextLine();
-
-        if (genero.isBlank()) {
-            genero = manga.getGenero();
-        }
+        if (genero.isBlank()) genero = manga.getGenero();
 
         System.out.print("Ano [" + manga.getAnoLancamento() + "]: ");
         String entradaAno = scanner.nextLine();
-
-        int ano = entradaAno.isBlank()
-                ? manga.getAnoLancamento()
-                : Integer.parseInt(entradaAno);
+        int ano = entradaAno.isBlank() ? manga.getAnoLancamento() : Integer.parseInt(entradaAno);
 
         System.out.print("Sinopse [" + manga.getSinopse() + "]: ");
         String sinopse = scanner.nextLine();
+        if (sinopse.isBlank()) sinopse = manga.getSinopse();
 
-        if (sinopse.isBlank()) {
-            sinopse = manga.getSinopse();
-        }
-
-        catalogoService.editarManga(
-                manga.getId(),
-                titulo,
-                autor,
-                genero,
-                ano,
-                sinopse
-        );
-
+        catalogoService.editarManga(manga.getId(), titulo, autor, genero, ano, sinopse);
         System.out.println("\nManga atualizado com sucesso!");
     }
 
-
-    // Remover manga
-    private static void removerManga(Scanner scanner,
-                                    CatalogoService catalogoService,
-                                    Manga manga) {
-
+    private static void removerManga(Scanner scanner, CatalogoService catalogoService, Manga manga) {
         System.out.print("\nDeseja realmente remover esse manga? (S/N): ");
-        String confirmacao = scanner.nextLine();
-
-        if (confirmacao.equalsIgnoreCase("S")) {
-
+        if (scanner.nextLine().equalsIgnoreCase("S")) {
             catalogoService.removerManga(manga.getId());
-
             System.out.println("Manga removido com sucesso!");
-
         } else {
             System.out.println("Remocao cancelada.");
         }
     }
 
-
-    // Editar capitulo
-    private static void editarCapitulo(Scanner scanner,
-                                      CatalogoService catalogoService,
-                                      Manga manga,
-                                      Capitulo capitulo) {
-
+    private static void editarCapitulo(Scanner scanner, CatalogoService catalogoService, Manga manga, Capitulo capitulo) {
         System.out.println("\n===== EDITAR CAPITULO =====");
         System.out.println("Pressione Enter para manter o dado atual.");
 
         System.out.print("Titulo [" + capitulo.getTitulo() + "]: ");
         String titulo = scanner.nextLine();
-
-        if (titulo.isBlank()) {
-            titulo = capitulo.getTitulo();
-        }
+        if (titulo.isBlank()) titulo = capitulo.getTitulo();
 
         System.out.print("Numero [" + capitulo.getNumero() + "]: ");
         String entradaNumero = scanner.nextLine();
-
-        int numero = entradaNumero.isBlank()
-                ? capitulo.getNumero()
-                : Integer.parseInt(entradaNumero);
+        int numero = entradaNumero.isBlank() ? capitulo.getNumero() : Integer.parseInt(entradaNumero);
 
         System.out.print("Descricao [" + capitulo.getDescricao() + "]: ");
         String descricao = scanner.nextLine();
+        if (descricao.isBlank()) descricao = capitulo.getDescricao();
 
-        if (descricao.isBlank()) {
-            descricao = capitulo.getDescricao();
-        }
-
-        catalogoService.editarCapitulo(
-                manga.getId(),
-                capitulo.getId(),
-                titulo,
-                numero,
-                descricao
-        );
-
+        catalogoService.editarCapitulo(manga.getId(), capitulo.getId(), titulo, numero, descricao);
         System.out.println("\nCapitulo atualizado com sucesso!");
     }
 
-
-    // Remover capitulo
-    private static void removerCapitulo(Scanner scanner,
-                                       CatalogoService catalogoService,
-                                       Manga manga,
-                                       Capitulo capitulo) {
-
+    private static void removerCapitulo(Scanner scanner, CatalogoService catalogoService, Manga manga, Capitulo capitulo) {
         System.out.print("\nDeseja realmente remover esse capitulo? (S/N): ");
-        String confirmacao = scanner.nextLine();
-
-        if (confirmacao.equalsIgnoreCase("S")) {
-
-            catalogoService.removerCapitulo(
-                    manga.getId(),
-                    capitulo.getId()
-            );
-
+        if (scanner.nextLine().equalsIgnoreCase("S")) {
+            catalogoService.removerCapitulo(manga.getId(), capitulo.getId());
             System.out.println("Capitulo removido com sucesso!");
-
         } else {
             System.out.println("Remocao cancelada.");
         }

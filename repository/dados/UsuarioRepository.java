@@ -1,12 +1,12 @@
 package repository.dados;
 
-import models.usuario.Usuario;
-import repository.BancoDadosMemoria;
-import repository.IRepository;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import models.usuario.Usuario;
+import repository.BancoDadosMemoria;
+import repository.IRepository;
 
 public class UsuarioRepository implements IRepository<Usuario, String> {
 
@@ -24,11 +24,11 @@ public class UsuarioRepository implements IRepository<Usuario, String> {
         List<Usuario> lista = banco.getUsuarios();
         for (int i = 0; i < lista.size(); i++) {
             if (lista.get(i).getId().equals(usuario.getId())) {
-                lista.set(i, usuario);   // já existe: atualiza
+                lista.set(i, usuario);
                 return;
             }
         }
-        lista.add(usuario);              // não existe: adiciona
+        lista.add(usuario);
     }
 
     @Override

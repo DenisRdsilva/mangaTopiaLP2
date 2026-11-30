@@ -28,7 +28,7 @@ public class ViewLogin {
     public Usuario exibirTelaAcesso() {
         while (!authService.estaLogado()) {
             System.out.println("\n==============================================");
-            System.out.println("       MANGATOPIA - STREAM & STORE            ");
+            System.out.println("        MANGATOPIA - LOGIN E CADASTRO      ");
             System.out.println("==============================================");
             System.out.println("1. Entrar (Login)");
             System.out.println("2. Criar Conta de Leitor");

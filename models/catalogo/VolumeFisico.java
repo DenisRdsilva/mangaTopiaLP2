@@ -40,6 +40,18 @@ public class VolumeFisico extends ItemCatalogo {
         return String.format("%s - Vol. %d (%s)", getManga().getTitulo(), numeroVolume, dimensoes);
     }
 
+    // =========================================================
+    // DISPONIBILIDADE E CONTROLE DE ESTOQUE
+    // =========================================================
+
+    public boolean isDisponivel() {
+        return this.quantidadeEstoque > 0;
+    }
+
+    public boolean temEstoque(int quantidadeDesejada) {
+        return quantidadeDesejada > 0 && this.quantidadeEstoque >= quantidadeDesejada;
+    }
+
     public void decrementarEstoque(int quantidade) throws EstoqueInsuficienteException {
         if (quantidade <= 0) {
             throw new IllegalArgumentException("A quantidade para baixa deve ser positiva.");
@@ -58,6 +70,15 @@ public class VolumeFisico extends ItemCatalogo {
         }
         this.quantidadeEstoque += quantidade;
     }
+
+    // Alias de compatibilidade caso alguma view/service chame reporEstoque
+    public void reporEstoque(int quantidade) {
+        incrementarEstoque(quantidade);
+    }
+
+    // =========================================================
+    // GETTERS
+    // =========================================================
 
     public int getNumeroVolume() {
         return numeroVolume;

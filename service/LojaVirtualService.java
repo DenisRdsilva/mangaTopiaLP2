@@ -13,8 +13,8 @@ import models.enums.EstadoPedido;
 import models.pedido.ItemPedido;
 import models.pedido.Pedido;
 import models.promocao.CupomDesconto;
-import repository.dados.CatalogoRepository;
 import repository.dados.PedidoRepository;
+import repository.dados.catalogo.CatalogoRepository;
 
 public class LojaVirtualService {
     private PedidoRepository pedidoRepo;
@@ -34,8 +34,8 @@ public class LojaVirtualService {
     }
 
     public VolumeFisico cadastrarVolumeFisico(String idVolume, String idManga, double precoBase,
-                                              int numeroVolume, double pesoGramas, String dimensoes,
-                                              int estoqueInicial)
+            int numeroVolume, double pesoGramas, String dimensoes,
+            int estoqueInicial)
             throws MangaTopiaException {
         if (catalogoRepo.buscarPorId(idVolume) != null) {
             throw new MangaTopiaException("Já existe um item cadastrado com o ID '" + idVolume + "'.");
@@ -52,8 +52,7 @@ public class LojaVirtualService {
                 numeroVolume,
                 pesoGramas,
                 dimensoes,
-                estoqueInicial
-        );
+                estoqueInicial);
         catalogoRepo.adicionar(novoVolume);
         return novoVolume;
     }
@@ -100,8 +99,7 @@ public class LojaVirtualService {
             if ((jaNoCarrinho + quantidade) > vf.getQuantidadeEstoque()) {
                 throw new EstoqueInsuficienteException(
                         String.format("Estoque insuficiente para '%s'. Disponível: %d unidade(s).",
-                                vf.getManga().getTitulo(), vf.getQuantidadeEstoque())
-                );
+                                vf.getManga().getTitulo(), vf.getQuantidadeEstoque()));
             }
         }
 
@@ -126,8 +124,7 @@ public class LojaVirtualService {
             if (itemPedido.getItem() instanceof VolumeFisico vf) {
                 if (vf.getQuantidadeEstoque() < itemPedido.getQuantidade()) {
                     throw new EstoqueInsuficienteException(
-                            "O item " + vf.getManga().getTitulo() + " esgotou durante a compra."
-                    );
+                            "O item " + vf.getManga().getTitulo() + " esgotou durante a compra.");
                 }
                 vf.decrementarEstoque(itemPedido.getQuantidade());
             }
@@ -147,8 +144,7 @@ public class LojaVirtualService {
         Pedido pedido = pedidoRepo.buscarPorId(pedidoId);
         if (pedido == null || !pedido.getLeitorId().equalsIgnoreCase(leitorId)) {
             throw new PedidoNaoEncontradoException(
-                    "Pedido '" + pedidoId + "' não encontrado para o seu usuário."
-            );
+                    "Pedido '" + pedidoId + "' não encontrado para o seu usuário.");
         }
 
         boolean estavaPago = (pedido.getEstado() == EstadoPedido.PAGO);
@@ -200,5 +196,67 @@ public class LojaVirtualService {
         } catch (IllegalStateException e) {
             throw new MangaTopiaException(e.getMessage());
         }
+    }
+
+    public VolumeFisico cadastrarVolumeComNovoManga(String idVolume, String idManga, String tituloManga,
+            String autorManga, int faixaEtaria, double precoBase,
+            int numeroVolume, double pesoGramas, String dimensoes,
+            int estoqueInicial) throws MangaTopiaException {
+        if (catalogoRepo.buscarPorId(idVolume) != null) {
+            throw new MangaTopiaException("Já existe um item cadastrado com o ID '" + idVolume + "'.");
+        }
+        Manga manga = catalogoRepo.buscarMangaPorId(idManga);
+        if (manga == null) {
+            manga = new Manga(idManga.trim().toUpperCase(), tituloManga, autorManga, faixaEtaria);
+        }
+
+        VolumeFisico novoVolume = new VolumeFisico(
+                idVolume.trim().toUpperCase(),
+                manga,
+                precoBase,
+                numeroVolume,
+                pesoGramas,
+                dimensoes,
+                estoqueInicial);
+        catalogoRepo.adicionar(novoVolume);
+        return novoVolume;
+    }
+
+    // Retorna true se existir ao menos 1 volume físico desse mangá com estoque > 0
+    public boolean isMangaDisponivelFisico(String idManga) {
+        if (idManga == null || idManga.isBlank())
+            return false;
+
+        return catalogoRepo.listarTodos().stream()
+                .filter(item -> item instanceof VolumeFisico)
+                .map(item -> (VolumeFisico) item)
+                .anyMatch(vf -> vf.getManga() != null
+                        && vf.getManga().getId().equalsIgnoreCase(idManga.trim())
+                        && vf.getQuantidadeEstoque() > 0);
+    }
+
+    // Lista todos os volumes físicos de um mangá específico (opcional: apenas com
+    // estoque > 0)
+    public List<VolumeFisico> listarVolumesFisicosPorManga(String idManga, boolean apenasComEstoque) {
+        if (idManga == null || idManga.isBlank())
+            return List.of();
+
+        return catalogoRepo.listarTodos().stream()
+                .filter(item -> item instanceof VolumeFisico)
+                .map(item -> (VolumeFisico) item)
+                .filter(vf -> vf.getManga() != null
+                        && vf.getManga().getId().equalsIgnoreCase(idManga.trim()))
+                .filter(vf -> !apenasComEstoque || vf.getQuantidadeEstoque() > 0)
+                .toList();
+    }
+
+    // Lista apenas os volumes físicos que realmente possuem estoque disponível para
+    // compra
+    public List<VolumeFisico> listarVolumesFisicosEmEstoque() {
+        return catalogoRepo.listarTodos().stream()
+                .filter(item -> item instanceof VolumeFisico)
+                .map(item -> (VolumeFisico) item)
+                .filter(vf -> vf.getQuantidadeEstoque() > 0)
+                .toList();
     }
 }

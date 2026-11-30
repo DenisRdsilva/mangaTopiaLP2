@@ -1,22 +1,67 @@
 import java.util.Scanner;
 
-import repository.dados.CatalogoRepository;
+import models.enums.PerfilUsuario;
+import models.usuario.Usuario;
+import repository.BancoDadosMemoria;
+import repository.SeederDados;
 import repository.dados.PedidoRepository;
+import repository.dados.UsuarioRepository;
+import repository.dados.catalogo.CatalogoRepository;
 import service.LojaVirtualService;
+import service.autenticacao.AutenticacaoService;
+import service.catalogo.CatalogoService;
+import view.ViewLogin;
+import view.admin.ViewMenuAdmin;
 import view.leitor.ViewLojaCarrinho;
+import view.leitor.ViewMenuLeitor;
 
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        CatalogoRepository catalogoRepo = new CatalogoRepository();
+        // 1. Banco em Memória, Repositórios e Carga Inicial
+        BancoDadosMemoria bancoMemoria = new BancoDadosMemoria();
+        UsuarioRepository usuarioRepo = new UsuarioRepository(bancoMemoria);
         PedidoRepository pedidoRepo = new PedidoRepository();
-        LojaVirtualService lojaService = new LojaVirtualService(pedidoRepo, catalogoRepo);
+        CatalogoRepository catalogoRepo = new CatalogoRepository(bancoMemoria);
+        repository.dados.catalogo.CatalogoRepository catalogoDigitalRepo = 
+        new repository.dados.catalogo.CatalogoRepository(bancoMemoria);
 
-        ViewLojaCarrinho viewLoja = new ViewLojaCarrinho(scanner, lojaService);
-        viewLoja.exibirMenuLoja("USR-001");
+        // 2. Serviços
+        AutenticacaoService authService = new AutenticacaoService(usuarioRepo);
+        LojaVirtualService lojaService = new LojaVirtualService(pedidoRepo, catalogoRepo);
+        CatalogoService catalogoDigitalService = new CatalogoService(catalogoDigitalRepo);
+
+        SeederDados.popularSeVazio(bancoMemoria, usuarioRepo, catalogoDigitalService, catalogoRepo);
+
+        // 3. Views
+        ViewLogin viewLogin = new ViewLogin(scanner, authService);
+        ViewMenuAdmin viewMenuAdmin = new ViewMenuAdmin(
+                scanner, authService, catalogoDigitalService, lojaService, viewLogin
+        );
+        ViewLojaCarrinho viewLojaLeitor = new ViewLojaCarrinho(scanner, lojaService);
+        ViewMenuLeitor viewMenuLeitor = new ViewMenuLeitor(
+                scanner, authService, catalogoDigitalService, viewLojaLeitor, viewLogin
+        );
+
+        // 4. Loop Principal do Sistema
+        boolean executando = true;
+        while (executando) {
+            Usuario logado = viewLogin.exibirTelaAcesso();
+
+            if (logado == null) {
+                executando = false;
+                continue;
+            }
+
+            if (logado.getPerfil() == PerfilUsuario.ADMINISTRADOR) {
+                viewMenuAdmin.exibirMenu();
+            } else {
+                viewMenuLeitor.exibirMenu();
+            }
+        }
 
         scanner.close();
-        System.out.println("Sistema encerrado.");
+        System.out.println("Sistema MangaTopia encerrado.");
     }
 }

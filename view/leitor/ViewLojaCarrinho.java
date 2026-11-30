@@ -24,7 +24,7 @@ public class ViewLojaCarrinho {
 
         while (opcao != 0) {
             System.out.println("\n==============================================");
-            System.out.println("       LOJA FÍSICA MANGATOPIA - CARRINHO      ");
+            System.out.println("        MANGATOPIA - CARRINHO      ");
             System.out.println("==============================================");
             System.out.printf("Carrinho atual: %d item(ns) | Total: R$ %.2f\n",
                     carrinhoAtual.getItens().size(), carrinhoAtual.calcularValorFinal());
