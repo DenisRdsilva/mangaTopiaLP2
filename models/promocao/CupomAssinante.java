@@ -2,8 +2,6 @@ package models.promocao;
 
 import java.time.LocalDate;
 
-// import exception.pedido.CupomInvalidoException;
-
 /** Desconto progressivo: quanto mais meses de assinatura, maior o desconto. */
 public class CupomAssinante extends CupomDesconto {
     private static final long serialVersionUID = 1L;

@@ -3,8 +3,6 @@ package models.promocao;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-// import exception.pedido.CupomInvalidoException;
-
 /**
  * Classe base (abstrata) dos cupons e ponto do Polimorfismo 2 (motor de descontos).
  * Guarda o que todo cupom tem em comum; cada tipo de cupom calcula o desconto do seu jeito.
