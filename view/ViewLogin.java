@@ -1,7 +1,5 @@
 package view;
 
-public package view;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -114,6 +112,4 @@ public class ViewLogin {
         return authService.estaLogado()
                 && authService.getUsuarioLogado().getPerfil() == PerfilUsuario.ADMINISTRADOR;
     }
-} {
-    
 }

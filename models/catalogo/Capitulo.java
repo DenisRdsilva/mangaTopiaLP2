@@ -2,13 +2,13 @@ package models.catalogo;
 
 public class Capitulo {
 
-    private int id;
+    private String id;
     private String titulo;
     private int numero;
     private String descricao;
     private Manga manga;
 
-    public Capitulo(int id, String titulo, int numero,
+    public Capitulo(String id, String titulo, int numero,
                    String descricao, Manga manga) {
 
         this.id = id;
@@ -20,7 +20,7 @@ public class Capitulo {
 
     // Getters
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 

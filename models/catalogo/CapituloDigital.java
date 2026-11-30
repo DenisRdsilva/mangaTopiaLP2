@@ -8,7 +8,7 @@ public class CapituloDigital extends Capitulo {
     private List<String> paginas;
     private boolean disponivel;
 
-    public CapituloDigital(int id, String titulo,
+    public CapituloDigital(String id, String titulo,
                           int numero, String descricao,
                           Manga manga, List<String> paginas,
                           boolean disponivel) {

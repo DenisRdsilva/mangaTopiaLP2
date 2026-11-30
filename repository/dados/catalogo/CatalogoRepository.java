@@ -24,11 +24,6 @@ public class CatalogoRepository {
         return mangas.get(id);
     }
 
-    // Sobrecarga para compatibilidade com chamadas que passam int
-    public Manga buscarManga(int id) {
-        return mangas.get(String.valueOf(id));
-    }
-
     // Recuperar todos os mangás
     public List<Manga> listarMangas() {
         return new ArrayList<>(mangas.values());

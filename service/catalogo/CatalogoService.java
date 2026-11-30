@@ -1,16 +1,14 @@
 package service.catalogo;
 
-import models.catalogo.Manga;
-import models.catalogo.Capitulo;
-import models.catalogo.CapituloDigital;
-
-import repository.dados.catalogo.CatalogoRepository;
-
-import exception.catalogo.MangaNaoEncontradoException;
-import exception.catalogo.CapituloNaoEncontradoException;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import exception.catalogo.CapituloNaoEncontradoException;
+import exception.catalogo.MangaNaoEncontradoException;
+import models.catalogo.Capitulo;
+import models.catalogo.CapituloDigital;
+import models.catalogo.Manga;
+import repository.dados.catalogo.CatalogoRepository;
 
 public class CatalogoService {
 
@@ -44,7 +42,7 @@ public class CatalogoService {
     }
 
     // Consultar por ID
-    public Manga consultarManga(int id) {
+    public Manga consultarManga(String id) {
 
         Manga manga = repository.buscarManga(id);
 
@@ -135,7 +133,7 @@ public class CatalogoService {
     }
 
     // Editar mangá
-    public void editarManga(int id, String titulo,
+    public void editarManga(String id, String titulo,
                             String autor, String genero,
                             int anoLancamento, String sinopse) {
 
@@ -154,7 +152,7 @@ public class CatalogoService {
     }
 
     // Remover mangá
-    public void removerManga(int id) {
+    public void removerManga(String id) {
 
         consultarManga(id);
 
@@ -164,7 +162,7 @@ public class CatalogoService {
     // ======== GERENCIAMENTO DE CAPÍTULOS ==========
    
     // Cadastrar capítulo
-    public void cadastrarCapitulo(int idManga,
+    public void cadastrarCapitulo(String idManga,
                                  Capitulo capitulo) {
 
         Manga manga = consultarManga(idManga);
@@ -209,8 +207,8 @@ public class CatalogoService {
     }
 
     // Consultar capítulo por ID
-    public Capitulo consultarCapitulo(int idManga,
-                                     int idCapitulo) {
+    public Capitulo consultarCapitulo(String idManga,
+                                     String idCapitulo) {
 
         Manga manga = consultarManga(idManga);
 
@@ -227,7 +225,7 @@ public class CatalogoService {
     }
 
     // Listar capítulos de um mangá
-    public List<Capitulo> listarCapitulos(int idManga) {
+    public List<Capitulo> listarCapitulos(String idManga) {
 
         Manga manga = consultarManga(idManga);
 
@@ -235,8 +233,8 @@ public class CatalogoService {
     }
 
     // Editar capítulo
-    public void editarCapitulo(int idManga,
-                              int idCapitulo,
+    public void editarCapitulo(String idManga,
+                              String idCapitulo,
                               String titulo,
                               int numero,
                               String descricao) {
@@ -274,8 +272,8 @@ public class CatalogoService {
     }
 
     // Remover capítulo
-    public void removerCapitulo(int idManga,
-                               int idCapitulo) {
+    public void removerCapitulo(String idManga,
+                               String idCapitulo) {
 
         Manga manga = consultarManga(idManga);
 
@@ -294,7 +292,7 @@ public class CatalogoService {
 
     // Atualizar disponibilidade digital
     public void atualizarDisponibilidade(
-            int idManga, int idCapitulo,
+            String idManga, String idCapitulo,
             boolean disponivel) {
 
         Capitulo capitulo = consultarCapitulo(

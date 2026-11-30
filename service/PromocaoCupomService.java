@@ -117,7 +117,7 @@ public class PromocaoCupomService {
             ValidacaoService.validarCupomNaoRepetido(aplicados, codigo);
 
             CupomDesconto cupom = cupomRepo.obterPorCodigo(codigo);
-            // cupom.validarUso(); // vencido?
+            cupom.validarUso(); // vencido?
 
             if (cupom instanceof CupomAssinante) {
                 if (!assinaturaAtiva) {

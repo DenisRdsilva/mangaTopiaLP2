@@ -3,8 +3,8 @@ package view.admin.catalogo;
 import java.util.List;
 import java.util.Scanner;
 
-import models.catalogo.Manga;
 import models.catalogo.Capitulo;
+import models.catalogo.Manga;
 import service.catalogo.CatalogoService;
 
 public class TelaConsultaCatalogo {
@@ -143,7 +143,7 @@ public class TelaConsultaCatalogo {
                                       CatalogoService catalogoService) {
 
         System.out.print("Digite o ID do manga: ");
-        int id = Integer.parseInt(scanner.nextLine());
+        String id = scanner.nextLine();
 
         Manga manga = catalogoService.consultarManga(id);
 
@@ -178,9 +178,9 @@ public class TelaConsultaCatalogo {
                 + "ou 0 para voltar: ");
 
         try {
-            int id = Integer.parseInt(scanner.nextLine());
+            String id = scanner.nextLine();
 
-            if (id != 0) {
+            if (id.length() > 0) {
                 Manga manga = catalogoService.consultarManga(id);
 
                 exibirDetalhes(scanner, catalogoService, manga);
@@ -286,9 +286,9 @@ public class TelaConsultaCatalogo {
                 + "ou 0 para voltar: ");
 
         try {
-            int idCapitulo = Integer.parseInt(scanner.nextLine());
+            String idCapitulo = scanner.nextLine();
 
-            if (idCapitulo != 0) {
+            if (idCapitulo.length() > 0) {
 
                 Capitulo capitulo = catalogoService.consultarCapitulo(
                         manga.getId(), idCapitulo

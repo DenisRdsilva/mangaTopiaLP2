@@ -13,7 +13,7 @@ public class TelaMangas {
 
         try {
             System.out.print("ID do manga: ");
-            int id = Integer.parseInt(scanner.nextLine());
+            String id = scanner.nextLine();
 
             System.out.print("Titulo: ");
             String titulo = scanner.nextLine();

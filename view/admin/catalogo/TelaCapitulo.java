@@ -2,8 +2,8 @@ package view.admin.catalogo;
 
 import java.util.Scanner;
 
-import models.catalogo.Manga;
 import models.catalogo.Capitulo;
+import models.catalogo.Manga;
 import service.catalogo.CatalogoService;
 
 public class TelaCapitulo {
@@ -14,20 +14,20 @@ public class TelaCapitulo {
 
         try {
             System.out.print("ID do manga: ");
-            int idManga = Integer.parseInt(scanner.nextLine());
+            String idManga = scanner.nextLine().trim();
 
             Manga manga = catalogoService.consultarManga(idManga);
 
             System.out.println("\nManga selecionado: " + manga.getTitulo());
 
-            System.out.print("ID do capitulo: ");
-            int idCapitulo = Integer.parseInt(scanner.nextLine());
+            System.out.print("ID do capitulo (ex: CAP-01): ");
+            String idCapitulo = scanner.nextLine().trim();
 
             System.out.print("Titulo do capitulo: ");
             String titulo = scanner.nextLine();
 
             System.out.print("Numero do capitulo: ");
-            int numero = Integer.parseInt(scanner.nextLine());
+            int numero = Integer.parseInt(scanner.nextLine().trim());
 
             System.out.print("Descricao: ");
             String descricao = scanner.nextLine();
@@ -45,7 +45,7 @@ public class TelaCapitulo {
             System.out.println("\nCapitulo cadastrado com sucesso!");
 
         } catch (NumberFormatException e) {
-            System.out.println("Erro: os IDs e numero do capitulo devem ser numericos.");
+            System.out.println("Erro: o numero do capitulo deve ser numerico.");
 
         } catch (IllegalArgumentException e) {
             System.out.println("Erro no cadastro: " + e.getMessage());

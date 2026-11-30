@@ -3,6 +3,8 @@ package models.promocao;
 import java.io.Serializable;
 import java.time.LocalDate;
 
+import exception.pedido.CupomInvalidoException;
+
 /**
  * Classe base (abstrata) dos cupons e ponto do Polimorfismo 2 (motor de descontos).
  * Guarda o que todo cupom tem em comum; cada tipo de cupom calcula o desconto do seu jeito.
@@ -15,9 +17,9 @@ public abstract class CupomDesconto implements Serializable {
     private final LocalDate validade; // pode ser null = sem prazo
 
     protected CupomDesconto(String codigo, String descricao, LocalDate validade) {
-        // if (codigo == null || codigo.isBlank()) {
-        //     throw new CupomInvalidoException("O código do cupom não pode ser vazio.");
-        // }
+        if (codigo == null || codigo.isBlank()) {
+            throw new CupomInvalidoException("O código do cupom não pode ser vazio.");
+        }
         this.codigo = codigo.trim().toUpperCase();
         this.descricao = descricao;
         this.validade = validade;
@@ -38,9 +40,9 @@ public abstract class CupomDesconto implements Serializable {
     }
 
     /** Lança exceção se o cupom estiver vencido. */
-    // public void validarUso() {
-    //     if (estaVencido()) {
-    //         throw new CupomInvalidoException("O cupom " + codigo + " está vencido.");
-    //     }
-    // }
+    public void validarUso() {
+        if (estaVencido()) {
+            throw new CupomInvalidoException("O cupom " + codigo + " está vencido.");
+        }
+    }
 }
