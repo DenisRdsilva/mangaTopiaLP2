@@ -6,15 +6,15 @@ Sistema desenvolvido como projeto da Unidade 03 da disciplina de Linguagem de Pr
 
 👥 Integrantes do Grupo
 
-Flávio - Matrícula: [INSERIR MATRÍCULA] (Módulo: Usuários, Autenticação e Perfis)
+Flávio - Matrícula: [20250052826] (Módulo: Usuários, Autenticação e Perfis)
 
-Sintia - Matrícula: [INSERIR MATRÍCULA] (Módulo: Catálogo Digital e Leitura Online)
+Sintia - Matrícula: [20250052970] (Módulo: Catálogo Digital e Leitura Online)
 
-Gabriel - Matrícula: [INSERIR MATRÍCULA] (Módulo: Assinaturas e Máquina de Estados)
+Gabriel - Matrícula: [20250052853] (Módulo: Assinaturas e Máquina de Estados)
 
-Dênis - Matrícula: [INSERIR MATRÍCULA] (Módulo: Loja Física, Estoque e Pedidos)
+Dênis - Matrícula: [20250052862] (Módulo: Loja Física, Estoque e Pedidos)
 
-Victor - Matrícula: [INSERIR MATRÍCULA] (Módulo: Cupons, Persistência, Relatórios e Documentação)
+Victor - Matrícula: [20250062410] (Módulo: Cupons, Persistência, Relatórios e Documentação)
 
 🔗 Repositório GitHub: [INSERIR LINK DO REPOSITÓRIO AQUI](https://github.com/DenisRdsilva/mangaTopiaLP2)
 
