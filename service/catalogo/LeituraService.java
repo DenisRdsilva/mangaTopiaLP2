@@ -1,9 +1,9 @@
 package service.catalogo;
 
-import models.catalogo.CapituloDigital;
-import exception.catalogo.ConteudoExclusivoAssinantesException;
-
 import java.util.List;
+
+import exception.catalogo.ConteudoExclusivoAssinantesException;
+import models.catalogo.CapituloDigital;
 
 public class LeituraService {
 

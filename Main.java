@@ -12,6 +12,7 @@ import service.autenticacao.AutenticacaoService;
 import service.catalogo.CatalogoService;
 import view.ViewLogin;
 import view.admin.ViewMenuAdmin;
+import view.leitor.ViewAssinaturaLeitor;
 import view.leitor.ViewLojaCarrinho;
 import view.leitor.ViewMenuLeitor;
 
@@ -40,9 +41,16 @@ public class Main {
                 scanner, authService, catalogoDigitalService, lojaService, viewLogin
         );
         ViewLojaCarrinho viewLojaLeitor = new ViewLojaCarrinho(scanner, lojaService);
+        ViewAssinaturaLeitor viewAssinatura = new ViewAssinaturaLeitor(scanner, bancoMemoria);
         ViewMenuLeitor viewMenuLeitor = new ViewMenuLeitor(
-                scanner, authService, catalogoDigitalService, viewLojaLeitor, viewLogin
+                scanner, authService, catalogoDigitalService, viewAssinatura, viewLojaLeitor, viewLogin
         );
+
+        //    LeituraService leituraService = new LeituraService(); // (ou passe o repositório se exigir)
+// ViewMenuLeitor viewMenuLeitor = new ViewMenuLeitor(
+//         scanner, authService, catalogoDigitalService, leituraService,
+//         viewAssinatura, viewLojaLeitor, viewLogin
+// );
 
         // 4. Loop Principal do Sistema
         boolean executando = true;
