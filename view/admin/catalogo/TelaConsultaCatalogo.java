@@ -2,10 +2,11 @@ package view.admin.catalogo;
 
 import java.util.List;
 import java.util.Scanner;
-
 import models.catalogo.Capitulo;
 import models.catalogo.Manga;
 import service.catalogo.CatalogoService;
+import view.leitor.GeradorHtml;
+
 
 public class TelaConsultaCatalogo {
 
@@ -101,8 +102,11 @@ public class TelaConsultaCatalogo {
 
         System.out.println("\n===== RESULTADOS =====");
         for (Manga manga : mangas) {
+            String selo = GeradorHtml.temEdicaoVisual(manga.getId())
+                    ? " [EDICAO ILUSTRADA - LEITOR VISUAL]"
+                    : "";
             System.out.println("-------------------------");
-            System.out.println("ID: " + manga.getId());
+            System.out.println("ID: " + manga.getId() + selo);
             System.out.println("Titulo: " + manga.getTitulo());
             System.out.println("Autor: " + manga.getAutor());
             System.out.println("Genero: " + manga.getGenero());
@@ -132,8 +136,11 @@ public class TelaConsultaCatalogo {
         int opcao;
 
         do {
+            String selo = GeradorHtml.temEdicaoVisual(manga.getId())
+                    ? " [EDICAO ILUSTRADA - LEITOR VISUAL]"
+                    : "";
             System.out.println("\n===== DETALHES DO MANGA =====");
-            System.out.println("ID: " + manga.getId());
+            System.out.println("ID: " + manga.getId() + selo);
             System.out.println("Titulo: " + manga.getTitulo());
             System.out.println("Autor: " + manga.getAutor());
             System.out.println("Genero: " + manga.getGenero());
@@ -225,6 +232,12 @@ public class TelaConsultaCatalogo {
 
         if (!isAdmin) {
             System.out.println("\n[STREAMING] Exibindo paginas do capitulo #" + capitulo.getNumero() + "...");
+
+            if (GeradorHtml.temEdicaoVisual(manga.getId())) {
+                System.out.println("[LEITOR VISUAL] Abrindo capa ilustrada e paginas no navegador...");
+                GeradorHtml.abrirLeitorNoNavegador(manga, capitulo);
+            }
+
             System.out.println("Pressione Enter para voltar.");
             scanner.nextLine();
             return;
@@ -251,7 +264,6 @@ public class TelaConsultaCatalogo {
         }
     }
 
-    // --- Métodos administrativos (editarManga, removerManga, editarCapitulo, removerCapitulo) mantidos idênticos ---
     private static void editarManga(Scanner scanner, CatalogoService catalogoService, Manga manga) {
         System.out.println("\n===== EDITAR MANGA =====");
         System.out.println("Pressione Enter para manter o dado atual.");
