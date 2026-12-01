@@ -7,10 +7,14 @@ import repository.SeederDados;
 import repository.dados.PedidoRepository;
 import repository.dados.UsuarioRepository;
 import repository.dados.catalogo.CatalogoRepository;
+import repository.dados.leitura.ProgressoLeituraRepository;
 import service.LojaVirtualService;
+import service.PromocaoCupomService;
 import service.autenticacao.AutenticacaoService;
 import service.catalogo.CatalogoService;
+import service.leitura.LeituraService;
 import view.ViewLogin;
+import view.admin.ViewGestaoCupons;
 import view.admin.ViewMenuAdmin;
 import view.leitor.ViewAssinaturaLeitor;
 import view.leitor.ViewLojaCarrinho;
@@ -25,8 +29,8 @@ public class Main {
         UsuarioRepository usuarioRepo = new UsuarioRepository(bancoMemoria);
         PedidoRepository pedidoRepo = new PedidoRepository();
         CatalogoRepository catalogoRepo = new CatalogoRepository(bancoMemoria);
-        repository.dados.catalogo.CatalogoRepository catalogoDigitalRepo = 
-        new repository.dados.catalogo.CatalogoRepository(bancoMemoria);
+        repository.dados.catalogo.CatalogoRepository catalogoDigitalRepo = new repository.dados.catalogo.CatalogoRepository(
+                bancoMemoria);
 
         // 2. Serviços
         AutenticacaoService authService = new AutenticacaoService(usuarioRepo);
@@ -36,21 +40,33 @@ public class Main {
         SeederDados.popularSeVazio(bancoMemoria, usuarioRepo, catalogoDigitalService, catalogoRepo);
 
         // 3. Views
+       // 3. Views
         ViewLogin viewLogin = new ViewLogin(scanner, authService);
-        ViewMenuAdmin viewMenuAdmin = new ViewMenuAdmin(
-                scanner, authService, catalogoDigitalService, lojaService, viewLogin
-        );
-        ViewLojaCarrinho viewLojaLeitor = new ViewLojaCarrinho(scanner, lojaService);
-        ViewAssinaturaLeitor viewAssinatura = new ViewAssinaturaLeitor(scanner, bancoMemoria);
-        ViewMenuLeitor viewMenuLeitor = new ViewMenuLeitor(
-                scanner, authService, catalogoDigitalService, viewAssinatura, viewLojaLeitor, viewLogin
-        );
+        PromocaoCupomService cupomService = new PromocaoCupomService(bancoMemoria);
+        ViewGestaoCupons viewGestaoCupons = new ViewGestaoCupons(scanner, cupomService);
 
-        //    LeituraService leituraService = new LeituraService(); // (ou passe o repositório se exigir)
-// ViewMenuLeitor viewMenuLeitor = new ViewMenuLeitor(
-//         scanner, authService, catalogoDigitalService, leituraService,
-//         viewAssinatura, viewLojaLeitor, viewLogin
-// );
+        ViewMenuAdmin viewMenuAdmin = new ViewMenuAdmin(
+                scanner,
+                authService,
+                catalogoDigitalService,
+                lojaService,
+                viewGestaoCupons, // <-- Passe aqui!
+                viewLogin);
+
+        ViewLojaCarrinho viewLojaLeitor = new ViewLojaCarrinho(scanner, lojaService, bancoMemoria);
+        ViewAssinaturaLeitor viewAssinatura = new ViewAssinaturaLeitor(scanner, bancoMemoria);
+
+        ProgressoLeituraRepository progressoRepo = new ProgressoLeituraRepository();
+        LeituraService leituraService = new LeituraService(progressoRepo);
+
+        ViewMenuLeitor viewMenuLeitor = new ViewMenuLeitor(
+                scanner,
+                authService,
+                catalogoDigitalService,
+                leituraService,
+                viewAssinatura,
+                viewLojaLeitor,
+                viewLogin);
 
         // 4. Loop Principal do Sistema
         boolean executando = true;

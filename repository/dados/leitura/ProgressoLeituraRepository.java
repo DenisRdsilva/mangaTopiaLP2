@@ -10,17 +10,13 @@ public class ProgressoLeituraRepository {
     private List<ProgressoLeitura> progressos = new ArrayList<>();
 
     public void salvar(ProgressoLeitura progresso) {
-
         for (int i = 0; i < progressos.size(); i++) {
-
             ProgressoLeitura existente = progressos.get(i);
-
             if (existente.getId() == progresso.getId()) {
                 progressos.set(i, progresso);
                 return;
             }
         }
-
         progressos.add(progresso);
     }
 
@@ -29,31 +25,26 @@ public class ProgressoLeituraRepository {
     }
 
     public List<ProgressoLeitura> buscarPorUsuario(String idUsuario) {
-
         List<ProgressoLeitura> resultado = new ArrayList<>();
+        if (idUsuario == null) return resultado;
 
         for (ProgressoLeitura progresso : progressos) {
-
-            if (progresso.getUsuario().getId() == idUsuario) {
+            if (progresso.getUsuario().getId().equalsIgnoreCase(idUsuario)) {
                 resultado.add(progresso);
             }
         }
-
         return resultado;
     }
 
-    public ProgressoLeitura buscarPorUsuarioEManga(
-            String idUsuario, String idManga) {
+    public ProgressoLeitura buscarPorUsuarioEManga(String idUsuario, String idManga) {
+        if (idUsuario == null || idManga == null) return null;
 
         for (ProgressoLeitura progresso : progressos) {
-
-            if (progresso.getUsuario().getId() == idUsuario
-                    && progresso.getManga().getId() == idManga) {
-
+            if (progresso.getUsuario().getId().equalsIgnoreCase(idUsuario)
+                    && progresso.getManga().getId().equalsIgnoreCase(idManga)) {
                 return progresso;
             }
         }
-
         return null;
     }
 
